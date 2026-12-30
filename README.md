@@ -21,13 +21,14 @@ Ele remove a renderização 3D e as animações da arena (deixando **fundo preto
 
 1. Abra o jogo normalmente em `https://vaniryalegends.com/jogar`.
 2. Aperte **`F12`** (ou `Ctrl + Shift + J`) e clique na aba **Console**.
-3. **Na primeira vez**, o Chrome pode exibir um aviso impedindo de colar código. Basta digitar exatamente:
+3. *(Dica)* Se a aba estiver cheia de mensagens do jogo, aperte **`Ctrl + L`** (ou clique no ícone `🚫` no topo esquerdo da Console) para limpar e facilitar achar o cursor **`>`** lá embaixo.
+4. **Na primeira vez**, o Chrome exibe um aviso amarelo impedindo de colar código. Clique na frente do **`>`**, **digite no teclado** exatamente:
    ```text
    allow pasting
    ```
-   e apertar **Enter**.
-4. Copie todo o conteúdo do arquivo [`vanirya-modo-leve.js`](./vanirya-modo-leve.js), cole no Console e aperte **Enter**.
-5. Você verá a confirmação em verde:
+   e aperte **Enter**.
+5. Copie todo o conteúdo do arquivo [`vanirya-modo-leve.js`](./vanirya-modo-leve.js), cole no Console (`Ctrl + V`) e aperte **Enter**.
+6. Você verá a confirmação em verde:
    ```text
    [Vanirya Modo Leve] ATIVADO ✓
    ```
@@ -42,9 +43,19 @@ Ele remove a renderização 3D e as animações da arena (deixando **fundo preto
 
 Como o Console limpa sempre que a página é recarregada (`F5`), você pode salvar o script como um **Favorito** na barra do Chrome para ligar/desligar com **1 clique**:
 
-1. Clique com o botão direito na barra de favoritos do Chrome → **Adicionar página...**
-2. Em **Nome**, coloque: `Vanirya Modo Leve`
-3. Em **URL**, cole a linha inteira abaixo e salve:
+### Jeito mais rápido (`Ctrl + D`)
+1. Aperte **`Ctrl + Shift + B`** para mostrar a barra de favoritos do Chrome (caso esteja oculta).
+2. Aperte **`Ctrl + D`** (ou clique na estrelinha `☆` no final da barra de endereço).
+3. Na janelinha que abrir, clique no botão **`Mais...`** (embaixo à esquerda).
+4. Em **Nome**, coloque: `Vanirya Modo Leve`
+5. Em **URL**, apague o endereço atual, cole a linha inteira abaixo e clique em **Salvar**.
+
+### Alternativa pelo Gerenciador de Favoritos (`Ctrl + Shift + O`)
+1. Aperte **`Ctrl + Shift + O`** para abrir o Gerenciador de Favoritos.
+2. Clique nos **3 pontinhos (`⋮`)** no canto superior direito → **Adicionar novo favorito**.
+3. Coloque o **Nome** `Vanirya Modo Leve`, cole a linha abaixo em **URL** e clique em **Salvar**.
+
+> *(Você também pode clicar com o botão direito direto na barra de favoritos → **Adicionar página...**)*
 
 ```javascript
 javascript:(()=>{if(window.vaniryaLite){window.vaniryaLite(!window.__vaniryaLiteAtivo);return;}const S='vanirya-modo-leve-css';const on=()=>{try{localStorage.setItem('vanirya:combat-graphics:v1','{"quality":"low","fps":30}');localStorage.setItem('castle-graphics','low');}catch(_){}window.__vaniryaLiteAtivo=true;const run=()=>{if(!window.__vaniryaLiteAtivo)return;document.documentElement.dataset.nativeMinimized='true';if(!document.getElementById(S)){const st=document.createElement('style');st.id=S;st.textContent='div[data-combat-view="3d"],.mini-arena-scene{background:#080a10!important}div[data-combat-view="3d"] canvas,div[data-combat-view="3d"] img,.mini-arena-scene>canvas,div[data-combat-view="3d"]~div.pointer-events-none{display:none!important;width:1px!important;height:1px!important}*,*::before,*::after{animation:none!important;animation-duration:0s!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;box-shadow:none!important;text-shadow:none!important}';(document.head||document.documentElement).appendChild(st);}document.querySelectorAll('div[data-combat-view="3d"] canvas,.mini-arena-scene>canvas').forEach(c=>{if(c.width>1||c.height>1){try{c.width=1;c.height=1;}catch(_){}}});};run();clearInterval(window.__vaniryaLiteTimer);window.__vaniryaLiteTimer=setInterval(run,2500);window.dispatchEvent(new Event('vanirya:arena-window'));};const off=()=>{window.__vaniryaLiteAtivo=false;clearInterval(window.__vaniryaLiteTimer);delete document.documentElement.dataset.nativeMinimized;document.getElementById(S)?.remove();window.dispatchEvent(new Event('vanirya:arena-window'));};window.vaniryaLite=v=>v?on():off();on();})();
