@@ -66,13 +66,15 @@
           div[data-combat-view="3d"] ~ div.pointer-events-none {
             display: none !important;
           }` : ''}
-          * {
+          *, *::before, *::after {
+            animation: none !important;
+            animation-duration: 0s !important;
+            transition: none !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
-          }
-          div[data-combat-view="3d"] * {
-            animation: none !important;
-            transition: none !important;
+            filter: none !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
           }
         `;
         (document.head || document.documentElement).appendChild(st);
